@@ -1,0 +1,31 @@
+================================
+       WELCOME TO RUSHREADY
+ Campus Canteen Stock and Sales
+================================
+
+1. View Stock
+2. Sell Item
+3. Restock Item
+4. Search Item
+5. Low Stock Alert
+6. Sales Report
+7. Revenue Ranking
+8. Bill Book
+9. RushReady Planner
+10. Exit
+
+Enter your choice: 2
+
+Enter item number: 1
+Enter quantity: 10
+
+Item: Samosa
+Price: Rs. 15
+Quantity: 10
+Original Bill: Rs. 150
+Discount: Rs. 0
+Final Bill: Rs. 150
+
+Sale successful!
+
+Remaining stock: 30
