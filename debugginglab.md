@@ -1,108 +1,114 @@
 # RushReady – Debugging Lab
 
-## Example 1: Array Copy Bug
+## Bug 1: Array Copy Problem
 
-**Problem:**
-
+### Buggy Code
 ```java
 int[] revenue = {150, 540, 90};
 
 int[] copy = revenue;
+
 copy[0] = 0;
 
 IO.println(Arrays.toString(revenue));
 ```
 
-**Output:**
+### My Prediction
+I predict the original revenue array will also change because both variables refer to the same array.
 
+### Actual Output
 ```text
 [0, 540, 90]
 ```
 
-**Why did this happen?**
+### Explanation
+Assigning one array variable to another does not create a new array. Both variables refer to the same array.
 
-Both `revenue` and `copy` refer to the same array. So changing one also changes the other.
-
-**Solution:**
-
+### Corrected Code
 ```java
 int[] copy = revenue.clone();
 ```
 
-Now `copy` is a separate array, and changing it will not change the original array.
+### What I Learned
+I learned that `clone()` creates a separate copy of an array.
 
 ---
 
-## Example 2: Array Index Bug
+## Bug 2: Array Index Out of Bounds
 
-**Problem:**
-
+### Buggy Code
 ```java
 int[] stock = new int[6];
 
 stock[6] = 1;
 ```
 
-**Error:**
+### My Prediction
+I predict that the program will show an array index error because the last valid index is 5.
 
+### Actual Error Message
 ```text
-ArrayIndexOutOfBoundsException
+Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException:
+Index 6 out of bounds for length 6
 ```
 
-**Why did this happen?**
+### Explanation
+An array of length 6 has indexes from 0 to 5. Index 6 does not exist.
 
-An array of size 6 has indexes from 0 to 5. Index 6 does not exist.
-
-**Solution:**
-
+### Corrected Code
 ```java
 stock[5] = 1;
 ```
 
-We should always remember that array indexing starts from 0.
+### What I Learned
+I learned that array indexing starts from 0 and ends at length - 1.
 
 ---
 
-## Example 3: Parallel Array Mismatch
+## Bug 3: Parallel Array Mismatch
 
-**Problem:**
-
-Suppose we have two arrays:
-
+### Buggy Code
 ```java
-String[] items = {"Samosa", "Tea", "Sandwich"};
+String[] items = {"Samosa", "Tea"};
+int[] revenue = {150, 200};
 
-int[] revenue = {150, 540, 90};
+// Only revenue values are swapped.
+int temp = revenue[0];
+revenue[0] = revenue[1];
+revenue[1] = temp;
 ```
 
-If we change the revenue positions but do not change the item names, the wrong revenue may be shown for an item.
+### My Prediction
+I predict that the revenue values will change positions, but the item names will remain unchanged.
 
-**Why did this happen?**
+### Actual Output
+```text
+Samosa - 200
+Tea - 150
+```
 
-Both arrays use the same index to represent one item. Their positions must remain connected.
+### Explanation
+The revenue values are no longer matched with their original items.
 
-**Solution:**
-
-When swapping revenue values, also swap the corresponding item names.
-
+### Corrected Code
 ```java
+String tempItem = items[0];
+items[0] = items[1];
+items[1] = tempItem;
+
 int tempRevenue = revenue[0];
 revenue[0] = revenue[1];
 revenue[1] = tempRevenue;
-
-String tempName = items[0];
-items[0] = items[1];
-items[1] = tempName;
 ```
 
-Now the item names and revenue values stay matched.
+### What I Learned
+I learned that corresponding values in parallel arrays must be swapped together.
 
 ---
 
-## Example 4: Bill Average Bug
+## Bug 4: Incorrect Average Bill
 
-**Problem:**
-
+### Buggy Code
 ```java
 int[] bills = {100, 200, 0, 0};
 
@@ -113,18 +119,18 @@ double average = (double) total / bills.length;
 IO.println(average);
 ```
 
-**Wrong Output:**
+### My Prediction
+I predict that the output will be 75.0 because the array length is 4, even though only two bills were recorded.
 
+### Actual Output
 ```text
 75.0
 ```
 
-**Why did this happen?**
+### Explanation
+The program divides the total by the array capacity instead of the number of recorded bills.
 
-The array size is 4, but only 2 bills were received. Dividing by the full array size gives the wrong average.
-
-**Solution:**
-
+### Corrected Code
 ```java
 int billCount = 2;
 
@@ -133,20 +139,10 @@ double average = (double) total / billCount;
 IO.println(average);
 ```
 
-**Correct Output:**
-
+### Correct Output
 ```text
 150.0
 ```
 
-We should divide by the actual number of bills, not the total capacity of the array.
-
----
-
-## What I Learned
-
-1. Array indexing starts from 0.
-2. The `clone()` method creates a separate copy of an array.
-3. Parallel arrays must maintain matching indexes.
-4. For calculating an average, we should use the actual number of records.
-5. Debugging helps us understand and fix programming mistakes.
+### What I Learned
+I learned that the average should be calculated using the actual number of bills, not the total array capacity.
