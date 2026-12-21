@@ -24,10 +24,10 @@ void main() {
     int[] stock = {40, 60, 15, 20, 25, 10};
 
     // Store quantity of products sold
-    int[] sold = new int[6];
+    int[] sold = new int[items.length];
 
     // Store revenue earned from each product
-    int[] revenue = new int[6];
+    int[] revenue = new int[items.length];
 
     // Store a maximum of 50 customer bills
     int[] bills = new int[50];
@@ -45,7 +45,7 @@ void main() {
         displayMenu();
 
         // Take menu choice from user
-        int choice = readNumber(sc, "Enter your choice: ");
+        int choice = readNumber(sc, "Enter your choice: ", 1, 10);
 
         // Perform action based on choice
         switch (choice) {
@@ -99,7 +99,8 @@ void main() {
                 rushPlanner(sc, items, sold, stock);
                 break;
 
-            case 10:
+            case 10: {
+
                 // Calculate total revenue before exiting
                 int dayRevenue = 0;
 
@@ -114,10 +115,7 @@ void main() {
                 // Stop the menu loop
                 running = false;
                 break;
-
-            default:
-                // Handle invalid menu choice
-                IO.println("Invalid choice. Please try again.");
+            }
         }
     }
 
@@ -153,13 +151,57 @@ void displayMenu() {
 // METHOD 2 - READ NUMBER
 // ==========================================
 
+// This method accepts only integer input
 int readNumber(Scanner sc, String message) {
 
-    // Display input message
-    IO.print(message);
+    while (true) {
 
-    // Read and return integer input
-    return sc.nextInt();
+        // Display input message
+        IO.print(message);
+
+        // Check whether the entered value is an integer
+        if (sc.hasNextInt()) {
+
+            // Read and return integer input
+            return sc.nextInt();
+
+        } else {
+
+            // Remove invalid input
+            sc.next();
+
+            IO.println("Please enter a valid whole number.");
+        }
+    }
+}
+
+
+// This overloaded method also checks the allowed range
+int readNumber(
+    Scanner sc,
+    String message,
+    int min,
+    int max
+) {
+
+    while (true) {
+
+        // Read an integer using the first readNumber method
+        int number = readNumber(sc, message);
+
+        // Check whether number is within the allowed range
+        if (number >= min && number <= max) {
+
+            return number;
+
+        } else {
+
+            IO.println(
+                "Invalid input. Enter a number between "
+                + min + " and " + max + "."
+            );
+        }
+    }
 }
 
 
@@ -229,20 +271,13 @@ void sellItem(
     // Display current stock
     displayStock(items, prices, stock);
 
-    // Take product number
-    int itemNo;
-
-    do {
-
-        itemNo = readNumber(sc, "Enter item number (1-6): ");
-
-        // Validate product number
-        if (itemNo < 1 || itemNo > items.length) {
-
-            IO.println("Invalid item number. Try again.");
-        }
-
-    } while (itemNo < 1 || itemNo > items.length);
+    // Take product number within the valid range
+    int itemNo = readNumber(
+        sc,
+        "Enter item number (1-" + items.length + "): ",
+        1,
+        items.length
+    );
 
     // Convert item number into array index
     int index = itemNo - 1;
@@ -255,21 +290,13 @@ void sellItem(
         return;
     }
 
-    // Take quantity from user
-    int quantity;
-
-    do {
-
-        quantity = readNumber(sc, "Enter quantity: ");
-
-        // Validate quantity
-        if (quantity < 1 || quantity > stock[index]) {
-
-            IO.println("Invalid quantity. Available stock: "
-                       + stock[index]);
-        }
-
-    } while (quantity < 1 || quantity > stock[index]);
+    // Take quantity within available stock range
+    int quantity = readNumber(
+        sc,
+        "Enter quantity: ",
+        1,
+        stock[index]
+    );
 
     // Calculate final bill after discount
     int bill = calculateBill(prices[index], quantity);
@@ -317,40 +344,30 @@ void restockItem(Scanner sc, String[] items, int[] stock) {
     // Display available products
     for (int i = 0; i < items.length; i++) {
 
-        IO.println((i + 1) + ". " + items[i]
-                   + " | Stock: " + stock[i]);
+        IO.println(
+            (i + 1) + ". " + items[i]
+            + " | Stock: " + stock[i]
+        );
     }
 
-    // Take item number
-    int itemNo;
-
-    do {
-
-        itemNo = readNumber(sc, "Enter item number (1-6): ");
-
-        if (itemNo < 1 || itemNo > items.length) {
-
-            IO.println("Invalid item number.");
-        }
-
-    } while (itemNo < 1 || itemNo > items.length);
+    // Take item number within the valid range
+    int itemNo = readNumber(
+        sc,
+        "Enter item number (1-" + items.length + "): ",
+        1,
+        items.length
+    );
 
     // Convert item number into index
     int index = itemNo - 1;
 
     // Take restock quantity
-    int quantity;
-
-    do {
-
-        quantity = readNumber(sc, "Enter quantity to add (1-100): ");
-
-        if (quantity < 1 || quantity > 100) {
-
-            IO.println("Invalid quantity. Try again.");
-        }
-
-    } while (quantity < 1 || quantity > 100);
+    int quantity = readNumber(
+        sc,
+        "Enter quantity to add (1-100): ",
+        1,
+        100
+    );
 
     // Add new stock
     stock[index] = stock[index] + quantity;
@@ -599,8 +616,10 @@ void revenueRanking(String[] items, int[] revenue) {
     // Display sorted products
     for (int i = 0; i < tempRevenue.length; i++) {
 
-        IO.println((i + 1) + ". " + tempItems[i]
-                   + " - Rs. " + tempRevenue[i]);
+        IO.println(
+            (i + 1) + ". " + tempItems[i]
+            + " - Rs. " + tempRevenue[i]
+        );
     }
 }
 
@@ -678,15 +697,12 @@ void rushPlanner(
     IO.println("\n========== RUSHREADY PLANNER ==========");
 
     // Take expected rush percentage
-    int rush = readNumber(sc, "Enter expected rush percentage: ");
-
-    // Validate percentage
-    if (rush < 0) {
-
-        IO.println("Invalid rush percentage.");
-
-        return;
-    }
+    int rush = readNumber(
+        sc,
+        "Enter expected rush percentage: ",
+        0,
+        Integer.MAX_VALUE
+    );
 
     // Track whether any shortage exists
     boolean shortageFound = false;
@@ -695,13 +711,14 @@ void rushPlanner(
     for (int i = 0; i < items.length; i++) {
 
         // Calculate required quantity for expected rush
-        int need = sold[i] * (100 + rush) / 100;
+        // Use long to reduce the risk of integer overflow
+        long need = (long) sold[i] * (100L + rush) / 100;
 
         // Compare required quantity with available stock
         if (need > stock[i]) {
 
             // Calculate shortage
-            int shortage = need - stock[i];
+            long shortage = need - stock[i];
 
             IO.println(
                 items[i]
