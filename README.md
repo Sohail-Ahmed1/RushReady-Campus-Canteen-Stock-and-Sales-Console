@@ -1,16 +1,18 @@
-## RushReady – Campus Canteen Stock and Sales Console
+# RushReady – Campus Canteen Stock and Sales Console
 
- 1. Problem Solved
+## 1. Problem Solved
 
-RushReady is a Java 25 console-based application that helps manage a campus canteen's stock, sales, bills, and daily revenue.
+RushReady is a Java 25 console-based application designed to manage a campus canteen's stock, sales, bills, and daily revenue.
 
- 2. Signature Feature – RushReady Planner
+It helps the canteen operator track available items, sell products, manage stock, and understand sales performance.
 
-The RushReady Planner checks whether the available stock will be enough during a busy period.
+## 2. Signature Feature – RushReady Planner
 
-It calculates the expected stock requirement using the number of items sold and the rush percentage.
+The RushReady Planner checks whether the available stock will be sufficient during an expected busy period.
 
-Example:
+It calculates the expected stock requirement using the number of items sold and the expected rush percentage.
+
+**Example:**
 
 - Items sold: 20 Samosas
 - Current stock: 25
@@ -18,7 +20,9 @@ Example:
 - Required stock: 30
 - Shortage: 5 Samosas
 
- 3. Features
+This helps the canteen operator plan additional stock before a busy period.
+
+## 3. Features
 
 - View available stock and item prices.
 - Sell items and generate bills.
@@ -29,27 +33,29 @@ Example:
 - Generate daily sales reports.
 - Rank items according to revenue.
 - Maintain a bill book.
-- Calculate stock requirements using the RushReady Planner.
+- Calculate future stock requirements using the RushReady Planner.
 
- 4. How to Run the Project
+## 4. How to Run the Project
 
-Requirements:
+### Requirements
+
 - Java 25
 - Any Java-compatible editor or terminal.
 
-Steps:
+### Steps
 
 1. Download or clone this repository.
 2. Open the project folder.
-3. Run the program using Java 25.
+3. Open a terminal in the project folder.
+4. Run the following command:
 
 ```bash
 java Main.java
 ```
 
-4. Follow the menu displayed on the screen.
+5. Follow the menu displayed on the screen.
 
- 5. Parallel Arrays Used
+## 5. Parallel Arrays Used
 
 The project uses parallel arrays to store item information.
 
@@ -64,12 +70,17 @@ The project uses parallel arrays to store item information.
 
 All arrays use the same index to represent the same item.
 
- 6. Two Things I Discovered
+For example, index `0` represents Samosa in the item, price, stock, sold, and revenue arrays.
 
-1. Array indexing starts from 0, not 1. This helped me understand how to access and update the correct item.
-2. Parallel arrays must maintain matching indexes. If I sort revenue values, I must also move the corresponding item names.
+## 6. What I Discovered
 
- 7. Hardest Bug and How I Fixed It
+1. **Using clone() for safe sorting:** I learned that creating copies of arrays using `clone()` allows me to perform revenue ranking without changing the original arrays. This keeps the original item order and stock information unchanged.
+
+2. **RushReady Planner calculation:** I learned how to calculate future stock requirements using a rush percentage. For example, when 20 Samosas are sold, current stock is 25, and expected rush is 50%, the required stock becomes 30. Therefore, 5 more Samosas are needed.
+
+3. **Parallel arrays:** I learned that the same index in different arrays represents the same item. When swapping item names during revenue ranking, I must also swap their corresponding revenue values.
+
+## 7. Hardest Bug and How I Fixed It
 
 One difficult problem was keeping item names and revenue values correctly matched during revenue ranking.
 
@@ -77,27 +88,50 @@ If I changed only the revenue array, the wrong revenue could appear beside an it
 
 I fixed this by swapping the corresponding item names and revenue values together.
 
- 8. Current Limitations
+This helped me understand how parallel arrays work and why their indexes must remain matched.
+
+## 8. Current Limitations
 
 - The program stores information in arrays, so data resets when the program closes.
 - The bill book can store a maximum of 50 bills in one run.
 - Entering letters where a number is expected is not fully handled and may cause an input error.
 - The application currently works through a console menu.
 
- 9. Future Improvements
+## 9. Future Improvements
 
 - Add better validation for non-numeric input.
 - Save sales and stock information permanently.
 - Add a graphical user interface.
 - Generate downloadable sales reports.
+- Increase bill storage capacity.
 
- 10. Technology Used
+## 10. Technology Used
 
 - Java 25
 - Scanner
 - Variables and data types
+- Type conversion and parsing
+- Operators
 - Conditional statements
 - Loops
 - User-defined methods
-- One-dimensional arrays
 - String methods
+- One-dimensional arrays
+- Array cloning
+- Manual sorting using loops
+
+## 11. Project Structure
+
+```text
+RushReady/
+│
+├── Main.java
+├── README.md
+├── debugging-lab.md
+├── test-cases.md
+├── sampleop.txt
+├── .gitignore
+│
+└── screenshots/
+    └── demo.png
+```
